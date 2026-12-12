@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="YX-Games — независимая игровая студия. Создаём BioGenio: рабочее место для учёных, исследователей и студентов.">
+  <meta name="keywords" content="YX-Games, BioGenio, игры, биология, генетика, прототип, инди-студия">
+  <meta name="author" content="Yura_X">
+  
+  <!-- Open Graph для соцсетей -->
+  <meta property="og:title" content="YX-Games — Игры и полезные программы">
+  <meta property="og:description" content="Независимая студия. BioGenio — рабочее место гениев.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yx-games-x.tilda.ws/">
+  <meta property="og:image" content="https://static.tildacdn.ink/tila3434-6330-4534-b332-343461343262/YX-Games.png">
+  
+  <title>YX-Games — Игры и полезные программы</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://static.tildacdn.ink/tila3434-6330-4534-b332-343461343262/YX-Games.png">
+  
+  <style>
+    /* Базовые стили */
+    *, *::before, *::after { box-sizing: border-box; }
+    
+    :root {
+      --bg-dark: #0a1513;
+      --bg-panel: #122523;
+      --bg-darker: #050d0c;
+      --text-main: #eaf4ef;
+      --text-muted: #9fb3ac;
+      --gold: #ffd24a;
+      --sea: #2e8b57;
+      --msea: #3cb371;
+      --slate: #2f4f4f;
+      --line: rgba(46, 139, 87, 0.35);
+      --font-text: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-headline: "Arial Black", "Segoe UI", system-ui, sans-serif;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-text);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    
+    /* HERO секция */
+    .vb-u3k-hero {
+      position: relative;
+      background:
+        repeating-linear-gradient(0deg, rgba(46,139,87,0.05) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(90deg, rgba(46,139,87,0.05) 0 1px, transparent 1px 44px),
+        var(--bg-dark);
+      padding: clamp(40px, 7vw, 84px) 0 0;
+      overflow: hidden;
+    }
+    
+    .vb-u3k-hero__bg { position: absolute; inset: 0; z-index: 0; }
+    .vb-u3k-hero__bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.28) saturate(0.7); }
+    
+    .vb-u3k-hero__wrap { width: min(1180px, 100% - 40px); margin-inline: auto; position: relative; z-index: 1; }
+    
+    .vb-u3k-hero__top {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(24px, 5vw, 64px);
+      align-items: start;
+    }
+    
+    .vb-u3k-hero__brand { display: flex; align-items: center; gap: 18px; margin-bottom: clamp(20px, 4vw, 40px); }
+    
+    .vb-u3k-hero__logo {
+      width: clamp(64px, 9vw, 96px);
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+      border: 1px solid var(--line);
+      background: #0f2a1c;
+      padding: 4px;
+    }
+    
+    .vb-u3k-hero__brandtext { font-family: var(--font-headline); }
+    .vb-u3k-hero__brandname { display: block; font-size: clamp(1.1rem, 2.2vw, 1.35rem); letter-spacing: -0.02em; }
+    .vb-u3k-hero__brandsub { display: block; font-size: 0.82rem; color: var(--text-muted); letter-spacing: 0.16em; text-transform: uppercase; }
+    
+    .vb-u3k-hero__title {
+      font-family: var(--font-headline);
+      font-size: clamp(2.7rem, 9vw, 5.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      margin: 0;
+      text-wrap: balance;
+      color: var(--text-main);
+    }
+    
+    .vb-u3k-hero__title em { font-style: normal; color: var(--gold); }
+    
+    .vb-u3k-hero__tagline {
+      margin: clamp(16px, 3vw, 26px) 0 0;
+      max-width: 30ch;
+      font-size: clamp(1.02rem, 1.7vw, 1.24rem);
+      line-height: 1.5;
+      color: var(--text-muted);
+      text-wrap: pretty;
+    }
+    
+    .vb-u3k-hero__right { padding-top: clamp(0px, 3vw, 26px); border-top: 1px solid var(--line); }
+    
+    .vb-u3k-hero__lead {
+      margin: 18px 0 0;
+      font-size: clamp(1rem, 1.5vw, 1.08rem);
+      line-height: 1.65;
+      max-width: 46ch;
+      text-wrap: pretty;
+    }
+    
+    .vb-u3k-hero__lead strong { color: var(--gold); font-weight: 700; }
+    
+    .vb-u3k-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(22px, 4vw, 34px); }
+    
+    .vb-u3k-hero__btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 26px;
+      font-size: 0.98rem; font-weight: 700; letter-spacing: 0.01em;
+      text-decoration: none; border-radius: 2px;
+      transition: transform .35s cubic-bezier(.16,1,.3,1), background-color .3s, color .3s, border-color .3s;
+    }
+    
+    .vb-u3k-hero__btn--gold { background: var(--gold); color: #10201b; border: 1px solid var(--gold); }
+    .vb-u3k-hero__btn--gold:hover { transform: translateY(-3px); background: #ffe083; border-color: #ffe083; }
+    
+    .vb-u3k-hero__btn--ghost { background: transparent; color: var(--text-main); border: 1px solid rgba(159,179,172,0.45); }
+    .vb-u3k-hero__btn--ghost:hover { transform: translateY(-3px); border-color: var(--msea); color: var(--msea); }
+    
+    .vb-u3k-hero__meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; font-size: 0.85rem; color: var(--text-muted); }
+    .vb-u3k-hero__meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .vb-u3k-hero__meta span::before { content: ""; width: 6px; height: 6px; background: var(--msea); display: block; }
+    
+    /* О студии */
+    .vb-p7m-about {
+      background: #0c1a18;
+      padding: clamp(52px, 97px, 104px) 0;
+      border-top: 1px solid rgba(47,79,79,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .vb-p7m-about__bg { position: absolute; inset: 0; z-index: 0; }
+    .vb-p7m-about__bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.28) saturate(0.7); }
+    
+    .vb-p7m-about__wrap { width: min(1180px, 100% - 40px); margin-inline: auto; position: relative; z-index: 1; }
+    
+    .vb-p7m-about__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(26px, 61px, 64px); align-items: start; }
+    
+    .vb-p7m-about__title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 49px, 3rem);
+      line-height: 1.05; letter-spacing: -0.035em; margin: 0; text-wrap: balance;
+    }
+    
+    .vb-p7m-about__rule { width: 64px; height: 3px; background: var(--gold); margin-top: 22px; }
+    
+    .vb-p7m-about__body p { margin: 0 0 18px; font-size: clamp(1rem, 17px, 1.1rem); line-height: 1.7; max-width: 68ch; color: var(--text-main); text-wrap: pretty; }
+    .vb-p7m-about__body p + p { color: var(--text-muted); }
+    
+    .vb-p7m-about__quote {
+      margin: clamp(24px, 49px, 36px) 0 0;
+      border: 1px solid rgba(60, 179, 113, 0.28);
+      background: #102523;
+      padding: clamp(20px, 37px, 30px);
+      font-family: var(--font-headline);
+      font-size: clamp(1.05rem, 24px, 1.4rem);
+      line-height: 1.35; letter-spacing: -0.02em;
+      color: var(--gold);
+      text-wrap: balance;
+    }
+    
+    .vb-p7m-about__quote span { display: block; margin-top: 12px; font-family: var(--font-text); font-size: 0.9rem; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
+    
+    .vb-p7m-about__list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    
+    .vb-p7m-about__list li {
+      border: 1px solid rgba(47,79,79,0.9); background: #0f2220;
+      padding: 16px 18px; font-size: 0.94rem; line-height: 1.5; color: var(--text-muted);
+    }
+    
+    .vb-p7m-about__list li b { display: block; color: var(--text-main); font-size: 1rem; margin-bottom: 6px; }
+    
+    .vb-p7m-about__mark {
+      display: flex;
+      align-items: flex-start;
+      position: sticky;
+      top: 32px;
+    }
+    
+    .vb-p7m-about__logo {
+      width: clamp(140px, 219px, 220px);
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+      border: 1px solid rgba(47,79,79,0.9);
+      background: #0f2a1c;
+      padding: 6px;
+    }
+    
+    /* BioGenio проект */
+    .vb-q4d-project {
+      background:
+        radial-gradient(1100px 520px at 82% -10%, rgba(46,139,87,0.20), transparent 70%),
+        var(--bg-dark);
+      padding: clamp(52px, 8vw, 104px) 0;
+      border-top: 1px solid rgba(47,79,79,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .vb-q4d-project__bg { position: absolute; inset: 0; z-index: 0; }
+    .vb-q4d-project__bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.28) saturate(0.7); }
+    
+    .vb-q4d-project__wrap { width: min(1180px, 100% - 40px); margin-inline: auto; position: relative; z-index: 1; }
+    
+    .vb-q4d-project__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(28px, 5vw, 60px); align-items: start; }
+    
+    .vb-q4d-project__art {
+      position: relative;
+      background: #0f2a1c;
+      border: 1px solid rgba(46,139,87,0.45);
+      padding: clamp(16px, 3vw, 28px);
+      display: grid; place-items: center;
+    }
+    
+    .vb-q4d-project__art img { width: 100%; max-width: 320px; height: auto; display: block; image-rendering: pixelated; }
+    
+    .vb-q4d-project__badge {
+      position: absolute; top: -14px; left: -14px;
+      background: var(--gold); color: #10201b;
+      font-weight: 800; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 7px 12px;
+    }
+    
+    .vb-q4d-project__caption { margin: 14px 0 0; text-align: center; font-size: 0.86rem; color: var(--text-muted); }
+    
+    .vb-q4d-project__eyebrow { font-family: var(--font-headline); font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--msea); margin: 0 0 14px; }
+    
+    .vb-q4d-project__title {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 4.6vw, 3.4rem);
+      line-height: 1.03; letter-spacing: -0.04em; margin: 0; text-wrap: balance;
+    }
+    
+    .vb-q4d-project__title span { color: var(--gold); }
+    
+    .vb-q4d-project__text { margin: 20px 0 0; font-size: clamp(1rem, 1.4vw, 1.08rem); line-height: 1.7; max-width: 66ch; color: var(--text-main); text-wrap: pretty; }
+    .vb-q4d-project__text + .vb-q4d-project__text { margin-top: 14px; color: var(--text-muted); }
+    
+    .vb-q4d-project__caps { list-style: none; margin: clamp(26px, 4vw, 38px) 0 0; padding: 0; border-top: 1px solid rgba(47,79,79,0.8); }
+    
+    .vb-q4d-project__cap {
+      display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start;
+      padding: 20px 0; border-bottom: 1px solid rgba(47,79,79,0.8);
+    }
+    
+    .vb-q4d-project__capicon {
+      width: 54px; height: 54px; display: grid; place-items: center;
+      background: #122523; border: 1px solid rgba(60,179,113,0.35);
+    }
+    
+    .vb-q4d-project__capicon svg { width: 26px; height: 26px; fill: var(--text-main); opacity: 0.92; }
+    
+    .vb-q4d-project__cap h3 { font-family: var(--font-headline); font-size: 1.06rem; letter-spacing: -0.015em; margin: 2px 0 6px; }
+    .vb-q4d-project__cap p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-muted); max-width: 62ch; }
+    
+    .vb-q4d-project__cta { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(26px, 4vw, 36px); padding: 15px 28px; background: transparent; color: var(--gold); border: 1px solid var(--gold); text-decoration: none; font-weight: 700; font-size: 0.97rem; transition: transform .35s cubic-bezier(.16,1,.3,1), background-color .3s, color .3s; }
+    .vb-q4d-project__cta:hover { background: var(--gold); color: #10201b; transform: translateY(-3px); }
+    
+    .vb-q4d-project__shots { margin-top: clamp(30px, 5vw, 54px); border-top: 1px solid rgba(47,79,79,0.8); padding-top: clamp(22px, 4vw, 34px); }
+    .vb-q4d-project__shots-title { font-family: var(--font-headline); font-size: clamp(1.1rem, 2.2vw, 1.4rem); letter-spacing: -0.02em; margin: 0 0 18px; }
+    .vb-q4d-project__shots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    
+    .vb-q4d-project__shot { display: block; padding: 0; margin: 0; font: inherit; color: inherit; border: 1px solid rgba(46,139,87,0.4); background: #0f2a1c; cursor: pointer; overflow: hidden; transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .3s; }
+    .vb-q4d-project__shot:hover, .vb-q4d-project__shot:focus-visible { transform: translateY(-4px); border-color: var(--gold); outline: none; }
+    .vb-q4d-project__shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+    
+    .vb-q4d-project__lightbox { position: fixed; inset: 0; z-index: 40; background: rgba(5,13,12,0.94); display: grid; place-items: center; padding: clamp(16px, 4vw, 48px); }
+    .vb-q4d-project__lightbox[hidden] { display: none; }
+    .vb-q4d-project__lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid rgba(46,139,87,0.5); }
+    .vb-q4d-project__lb-close { position: absolute; top: 16px; right: 20px; font: inherit; font-size: 1.5rem; line-height: 1; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(10,21,19,0.9); color: var(--text-main); border: 1px solid rgba(159,179,172,0.45); cursor: pointer; transition: border-color .25s, color .25s; }
+    .vb-q4d-project__lb-close:hover, .vb-q4d-project__lb-close:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+    
+    /* BioFag-Novell */
+    .vb-n9f-fag {
+      background: var(--bg-dark);
+      padding: clamp(52px, 8vw, 104px) 0;
+      border-top: 1px solid rgba(47,79,79,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .vb-n9f-fag__bg { position: absolute; inset: 0; z-index: 0; }
+    .vb-n9f-fag__bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.28) saturate(0.7); }
+    
+    .vb-n9f-fag__wrap { width: min(1180px, 100% - 40px); margin-inline: auto; position: relative; z-index: 1; }
+    
+    .vb-n9f-fag__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
+    
+    .vb-n9f-fag__eyebrow { font-family: var(--font-headline); font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--msea); margin: 0 0 14px; }
+    
+    .vb-n9f-fag__title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+      line-height: 1.04; letter-spacing: -0.038em; margin: 0; text-wrap: balance;
+    }
+    
+    .vb-n9f-fag__title span { color: var(--gold); }
+    
+    .vb-n9f-fag__text { margin: 20px 0 0; font-size: clamp(1rem, 1.4vw, 1.08rem); line-height: 1.7; max-width: 58ch; color: var(--text-main); text-wrap: pretty; }
+    .vb-n9f-fag__text--muted { color: var(--text-muted); font-size: clamp(0.97rem, 1.3vw, 1.02rem); }
+    
+    .vb-n9f-fag__status {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 26px; padding: 13px 20px;
+      background: rgba(10,21,19,0.86); border: 1px solid rgba(60,179,113,0.4);
+      font-size: 0.9rem; line-height: 1.5; color: var(--text-muted);
+    }
+    
+    .vb-n9f-fag__status b { color: var(--gold); font-weight: 700; }
+    
+    .vb-n9f-fag__dot { width: 8px; height: 8px; flex: none; background: var(--msea); animation: vb-n9f-fag-pulse 2.2s ease-in-out infinite; }
+    @keyframes vb-n9f-fag-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    
+    .vb-n9f-fag__soon {
+      min-height: 280px; display: grid; place-items: center; text-align: center;
+      padding: clamp(24px, 4vw, 40px);
+      border: 1px dashed rgba(60,179,113,0.5);
+      background: rgba(10,21,19,0.72);
+      color: var(--text-muted); font-size: 0.94rem; line-height: 1.6;
+    }
+    
+    .vb-n9f-fag__soon b { display: block; margin-bottom: 8px; color: var(--text-main); font-family: var(--font-headline); font-size: 1.05rem; letter-spacing: -0.015em; }
+    
+    .vb-n9f-fag__logo { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; image-rendering: pixelated; }
+    
+    /* Будущее */
+    .vb-t2c-future {
+      background: #0c1a18;
+      padding: clamp(52px, 97px, 104px) 0;
+      border-top: 1px solid rgba(47,79,79,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .vb-t2c-future__bg { position: absolute; inset: 0; z-index: 0; }
+    .vb-t2c-future__bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.28) saturate(0.7); }
+    
+    .vb-t2c-future__wrap { width: min(1180px, 100% - 40px); margin-inline: auto; position: relative; z-index: 1; }
+    
+    .vb-t2c-future__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 61px, 60px); align-items: center; }
+    
+    .vb-t2c-future__title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.9rem, 54px, 3.1rem); line-height: 1.04; letter-spacing: -0.038em; margin: 0; text-wrap: balance;
+    }
+    
+    .vb-t2c-future__title span { color: var(--gold); }
+    
+    .vb-t2c-future__text { margin: 20px 0 0; font-size: clamp(1rem, 17px, 1.08rem); line-height: 1.7; color: var(--text-main); max-width: 56ch; text-wrap: pretty; }
+    
+    .vb-t2c-future__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    
+    .vb-t2c-future__item {
+      display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start;
+      background: rgba(10,21,19,0.86); border: 1px solid rgba(60,179,113,0.3);
+      padding: 20px 22px;
+      transition: transform .4s cubic-bezier(.16,1,.3,1), border-color .3s;
+    }
+    
+    .vb-t2c-future__item:hover { transform: translateY(-4px); border-color: var(--gold); }
+    
+    .vb-t2c-future__bullet { width: 44px; height: 44px; display: grid; place-items: center; background: rgba(60,179,113,0.16); border: 1px solid rgba(60,179,113,0.45); }
+    .vb-t2c-future__bullet svg { width: 22px; height: 22px; fill: var(--text-main); }
+    
+    .vb-t2c-future__item h3 { font-family: var(--font-headline); font-size: 1.02rem; margin: 3px 0 6px; letter-spacing: -0.015em; }
+    .vb-t2c-future__item p { margin: 0; font-size: 0.94rem; line-height: 1.55; color: var(--text-muted); }
+    
+    .vb-t2c-future__cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 15px 28px; background: var(--gold); color: #10201b; border: 1px solid var(--gold); text-decoration: none; font-weight: 700; font-size: 0.97rem; transition: transform .35s cubic-bezier(.16,1,.3,1), background-color .3s; }
+    .vb-t2c-future__cta:hover { transform: translateY(-3px); background: #ffe083; }
+    
+    /* Футер */
+    .vb-w6h-foot {
+      background: var(--bg-darker);
+      padding: clamp(40px, 6vw, 72px) 0 32px;
+      border-top: 1px solid rgba(47,79,79,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .vb-w6h-foot__bg { position: absolute; inset: 0; z-index: 0; }
+    .vb-w6h-foot__bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.28) saturate(0.7); }
+    
+    .vb-w6h-foot__wrap { width: min(1180px, 100% - 40px); margin-inline: auto; position: relative; z-index: 1; }
+    
+    .vb-w6h-foot__top { display: flex; flex-wrap: wrap; gap: 28px 48px; justify-content: space-between; align-items: flex-start; }
+    
+    .vb-w6h-foot__brand { display: flex; gap: 16px; align-items: center; }
+    
+    .vb-w6h-foot__logo { width: 56px; height: auto; image-rendering: pixelated; border: 1px solid rgba(60,179,113,0.4); padding: 3px; background: #0f2a1c; }
+    
+    .vb-w6h-foot__name { font-family: var(--font-headline); font-size: 1.18rem; letter-spacing: -0.02em; display: block; }
+    .vb-w6h-foot__sub { font-size: 0.86rem; color: var(--text-muted); display: block; margin-top: 4px; max-width: 34ch; line-height: 1.5; }
+    
+    .vb-w6h-foot__nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    .vb-w6h-foot__nav a { color: var(--text-muted); text-decoration: none; font-size: 0.94rem; transition: color .25s; }
+    .vb-w6h-foot__nav a:hover { color: var(--gold); }
+    
+    .vb-w6h-foot__bottom { margin-top: clamp(28px, 5vw, 48px); padding-top: 20px; border-top: 1px solid rgba(47,79,79,0.8); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 0.84rem; color: var(--text-muted); }
+    .vb-w6h-foot__bottom a { color: var(--msea); text-decoration: none; }
+    .vb-w6h-foot__bottom a:hover { color: var(--gold); }
+    
+    /* Адаптивность */
+    @media (max-width: 900px) {
+      .vb-u3k-hero__top { grid-template-columns: 1fr; }
+      .vb-u3k-hero__right { border-top: 1px solid var(--line); }
+      .vb-u3k-hero__tagline { max-width: 38ch; }
+      .vb-p7m-about__grid { grid-template-columns: 1fr; }
+      .vb-p7m-about__mark { position: static; }
+      .vb-p7m-about__logo { width: clamp(120px, 365px, 160px); }
+      .vb-q4d-project__grid { grid-template-columns: 1fr; }
+      .vb-q4d-project__badge { left: 0; }
+      .vb-n9f-fag__grid { grid-template-columns: 1fr; }
+      .vb-n9f-fag__soon { min-height: 200px; }
+      .vb-t2c-future__grid { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 480px) {
+      .vb-u3k-hero__brand { gap: 12px; }
+      .vb-u3k-hero__btn { width: 100%; justify-content: center; }
+      .vb-q4d-project__plate { padding: 12px 16px; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    
+    /* Анимации появления */
+    [data-vb-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+    }
+    
+    [data-vb-reveal].vb-reveal-visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="vb-u3k-hero" id="cover" aria-labelledby="u3k-title">
+  <div class="vb-u3k-hero__bg" aria-hidden="true">
+    <img src="https://static.tildacdn.ink/tila6136-6230-4563-a566-646566323837/4d361a879c572d10c93b.png" alt="">
+  </div>
+
+  <div class="vb-u3k-hero__wrap">
+    <div class="vb-u3k-hero__top">
+      <div class="vb-u3k-hero__left" data-vb-reveal="">
+        <div class="vb-u3k-hero__brand">
+          <img class="vb-u3k-hero__logo" src="https://static.tildacdn.ink/tila3434-6330-4534-b332-343461343262/YX-Games.png" alt="Логотип YX-Games — пиксельная X из спиралей ДНК" width="96" height="96">
+          <span class="vb-u3k-hero__brandtext">
+            <span class="vb-u3k-hero__brandname">YX-Games</span>
+            <span class="vb-u3k-hero__brandsub">Игровая студия</span>
+          </span>
+        </div>
+        <h1 class="vb-u3k-hero__title" id="u3k-title">Игры и <em>полезные</em> программы</h1>
+      </div>
+
+      <div class="vb-u3k-hero__right" data-vb-reveal="">
+        <p class="vb-u3k-hero__lead">Наша студия создаёт полезные программы и игры, в которые можно погрузиться с головой.</p>
+        <div class="vb-u3k-hero__actions">
+          <a class="vb-u3k-hero__btn vb-u3k-hero__btn--gold" href="https://yura-x.itch.io/biogenio" target="_blank" rel="noopener">Открыть BioGenio</a>
+          <a class="vb-u3k-hero__btn vb-u3k-hero__btn--ghost" href="https://yura-x.tilda.ws/" target="_blank">Yura_X</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- О студии -->
+<section class="vb-p7m-about" id="studio" aria-labelledby="p7m-title">
+  <div class="vb-p7m-about__bg" aria-hidden="true">
+    <img src="https://static.tildacdn.ink/tila6136-6230-4563-a566-646566323837/4d361a879c572d10c93b.png" alt="">
+  </div>
+
+  <div class="vb-p7m-about__wrap">
+    <div class="vb-p7m-about__grid">
+      <div class="vb-p7m-about__mark">
+        <img class="vb-p7m-about__logo" src="https://static.tildacdn.ink/tila3434-6330-4534-b332-343461343262/YX-Games.png" alt="Логотип YX-Games" width="240" height="240">
+      </div>
+      <div class="vb-p7m-about__body">
+        <h2 class="vb-p7m-about__title" id="p7m-title">О студии</h2>
+        <div class="vb-p7m-about__rule"></div>
+        <p>
+          YX-Games — небольшая независимая студия. Мы делаем игры и полезные программы: то, что помогает
+          учиться, экспериментировать и не терять интерес к материалу.
+        </p>
+        <p>
+          Мы не гонимся за размером. Каждый проект — это аккуратно собранный инструмент, который можно
+          открыть за десять секунд и сразу начать работать.
+        </p>
+        <blockquote class="vb-p7m-about__quote">«Лаборатория не заканчивается там, где заканчивается кабинет»
+          <span>Принцип, по которому мы собираем наши проекты</span>
+        </blockquote>
+        <ul class="vb-p7m-about__list">
+          <li><b>Открытые прототипы</b>Публикуем ранние версии и слушаем, что ломается</li>
+          <li><b>Малый вес</b>Быстрый запуск, никакой тяжёлой установки</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BioGenio -->
+<section class="vb-q4d-project" id="biogenio" aria-labelledby="q4d-title">
+  <div class="vb-q4d-project__bg" aria-hidden="true">
+    <img src="https://static.tildacdn.ink/tila6136-6230-4563-a566-646566323837/4d361a879c572d10c93b.png" alt="">
+  </div>
+
+  <div class="vb-q4d-project__wrap">
+    <div class="vb-q4d-project__grid">
+      <div>
+        <div class="vb-q4d-project__art">
+          <span class="vb-q4d-project__badge">Прототип-X</span>
+          <img src="https://static.tildacdn.ink/tila6232-3764-4532-a333-333332393637/logo.png" alt="Логотип BioGenio — зелёный пиксельный фон с амёбой">
+          <p class="vb-q4d-project__caption">Открытая демонстрационная версия</p>
+        </div>
+      </div>
+      <div>
+        <p class="vb-q4d-project__eyebrow">Проект студии</p>
+        <h2 class="vb-q4d-project__title" id="q4d-title">BioGenio — <span>рабочее место гениев</span></h2>
+        <p class="vb-q4d-project__text">
+          Идеальное пространство для учёных, исследователей и студентов, увлечённых биологией и генетикой.
+          Открытая демонстрация собирает разрозненные инструменты исследователя в одной лёгкой экосистеме.
+        </p>
+        <p class="vb-q4d-project__text">
+          Забудьте о бесконечном переключении вкладок, бумажных блокнотах и внешних калькуляторах —
+          всё нужное включается из одного быстрого приложения.
+        </p>
+
+        <ul class="vb-q4d-project__caps">
+          <li class="vb-q4d-project__cap">
+            <span class="vb-q4d-project__capicon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </span>
+            <div>
+              <h3>Блокнот и «Био-Холст»</h3>
+              <p>Текстовый редактор с кнопкой «Формула» (H₂O вместо H2O) и бесконечный холст для зарисовок: схемы клеток, биохимические циклы, органы. Зум 0.2×–5.0×, панорамирование ПКМ, импорт и экспорт PNG/JPG, бесконечная палитра пигментов.</p>
+            </div>
+          </li>
+          <li class="vb-q4d-project__cap">
+            <span class="vb-q4d-project__capicon">
+              <svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+            </span>
+            <div>
+              <h3>Генетический движок</h3>
+              <p>Решётка Пеннета считает буквенные скрещивания любой сложности и мгновенно выводит все комбинации генотипов с точной вероятностью.</p>
+            </div>
+          </li>
+          <li class="vb-q4d-project__cap">
+            <span class="vb-q4d-project__capicon">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+            </span>
+            <div>
+              <h3>Калькулятор групп крови</h3>
+              <p>По генотипам матери и отца определяет группы крови и резус-фактор будущего ребёнка.</p>
+            </div>
+          </li>
+          <li class="vb-q4d-project__cap">
+            <span class="vb-q4d-project__capicon">
+              <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+            </span>
+            <div>
+              <h3>Словарь терминов</h3>
+              <p>Локальная база биологических определений с быстрым поиском по ключевым словам и возможностью добавлять собственные записи.</p>
+            </div>
+          </li>
+        </ul>
+
+        <a class="vb-q4d-project__cta" href="https://yura-x.itch.io/biogenio" target="_blank" rel="noopener">Скачать на itch.io →</a>
+      </div>
+    </div>
+
+    <div class="vb-q4d-project__shots">
+      <h3 class="vb-q4d-project__shots-title">Скриншоты BioGenio</h3>
+      <div class="vb-q4d-project__shots-grid">
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3234-3230-4538-b737-636534313331/Screenshot_2026-12-1.png" alt="Блокнот, Био-Холст и интерактивная доска" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3163-3738-4938-b065-623635646462/Screenshot_2026-12-1.png" alt="Библиотека PDF-материалов и просмотр слайдов" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila6564-3661-4038-a563-626532356637/Screenshot_2026-12-1.png" alt="Буквенное скрещивание в решётке Пеннета" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3030-3734-4330-b864-646466303932/Screenshot_2026-12-1.png" alt="Калькулятор групп крови и резус-фактора" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila6438-3266-4963-b262-636561643134/Screenshot_2026-12-1.png" alt="Расчёт фенотипов по локусам" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3931-6131-4238-b831-353638613237/Screenshot_2026-12-1.png" alt="Расчёт гамет по генотипу" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3235-3237-4265-a233-326661343265/Screenshot_2026-12-1.png" alt="Синтез пептида по цепи РНК" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila6432-3637-4333-a434-363038653831/Screenshot_2026-12-1.png" alt="Анализ нуклеотидной последовательности" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3864-6462-4364-a466-336638643534/Screenshot_2026-12-1.png" alt="Колесо генетического кода и гадание по нему" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3066-3633-4063-b531-626136613763/Screenshot_2026-12-1.png" alt="Справочник терминов с деревом категорий" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3737-6361-4862-b330-636433386364/Screenshot_2026-12-1.png" alt="Филогенетическое древо и паспорт таксона" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila6238-3135-4361-a162-363632613635/Screenshot_2026-12-1.png" alt="Библиотека формул с расшифровкой" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila6433-3535-4463-b564-376165333335/Screenshot_2026-12-1.png" alt="Тренажёр на сопоставление терминов" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila6238-3066-4232-b735-613464613035/Screenshot_2026-12-1.png" alt="Калькулятор и консоль вывода" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3430-3239-4639-a132-356436323432/Screenshot_2026-12-1.png" alt="Настройки интерфейса и темы оформления" loading="lazy"></button>
+        <button type="button" class="vb-q4d-project__shot"><img src="https://static.tildacdn.ink/tila3964-3662-4462-b863-343861613835/Screenshot_2026-12-1.png" alt="Чат с ассистентом А.М.Ё.Б.А." loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="vb-q4d-project__lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр скриншота BioGenio">
+    <button type="button" class="vb-q4d-project__lb-close" aria-label="Закрыть просмотр">✕</button>
+    <img alt="">
+  </div>
+</section>
+
+<!-- BioFag-Novell -->
+<section class="vb-n9f-fag" id="biofag" aria-labelledby="n9f-title">
+  <div class="vb-n9f-fag__bg" aria-hidden="true">
+    <img src="https://static.tildacdn.ink/tila6136-6230-4563-a566-646566323837/4d361a879c572d10c93b.png" alt="">
+  </div>
+
+  <div class="vb-n9f-fag__wrap">
+    <div class="vb-n9f-fag__grid">
+      <div>
+        <p class="vb-n9f-fag__eyebrow">Второй проект</p>
+        <h2 class="vb-n9f-fag__title" id="n9f-title">BioFag-Novell — <span>новелла о лаборанте</span></h2>
+        <p class="vb-n9f-fag__text">
+          Новелла, где главный герой — обычный лаборант, который постигает умы науки в лаборатории «БиоФаг».
+        </p>
+        <p class="vb-n9f-fag__text vb-n9f-fag__text--muted">
+          Сюжет, интерфейс и первые сцены сейчас собираются: история рассказывается через записи в журнале,
+          наблюдения за образцами и решения, которые принимаете вы.
+        </p>
+        <span class="vb-n9f-fag__status"><span class="vb-n9f-fag__dot" aria-hidden="true"></span><b>В разработке</b> — скриншоты новеллы появятся здесь позже</span>
+      </div>
+      <div class="vb-n9f-fag__soon">
+        <img class="vb-n9f-fag__logo" src="https://static.tildacdn.ink/tila3265-6632-4533-a437-646439336438/BioFag-Novell.png" alt="Логотип BioFag-Novell — пиксельная надпись и бактериофаг" loading="lazy" width="480" height="480">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Будущее -->
+<section class="vb-t2c-future" id="future" aria-labelledby="t2c-title">
+  <div class="vb-t2c-future__bg" aria-hidden="true">
+    <img src="https://static.tildacdn.ink/tila6136-6230-4563-a566-646566323837/4d361a879c572d10c93b.png" alt="">
+  </div>
+
+  <div class="vb-t2c-future__wrap">
+    <div class="vb-t2c-future__grid">
+      <div>
+        <h2 class="vb-t2c-future__title" id="t2c-title">Большое <span>будущее</span></h2>
+        <p class="vb-t2c-future__text">Программы на стадии активного тестирования: мы оптимизируем движок и наращиваем новые фичи. Внести свой вклад проще, чем кажется — проект открыт для отчётов и идей.</p>
+        <a class="vb-t2c-future__cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdku7RGR00faE5S20-KbY2LzV8UQQTKli6jicLh537K4bh3-w/viewform?usp=publish-editor" target="_blank" rel="noopener">Оставить отзыв →</a>
+      </div>
+      <ul class="vb-t2c-future__list">
+        <li class="vb-t2c-future__item">
+          <span class="vb-t2c-future__bullet">
+            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          </span>
+          <div>
+            <h3>Тестируйте интерфейс</h3>
+            <p>Пройдите прототип-IX от начала до конца и отметьте, где интерфейс мешает работе.</p>
+          </div>
+        </li>
+        <li class="vb-t2c-future__item">
+          <span class="vb-t2c-future__bullet">
+            <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          </span>
+          <div>
+            <h3>Присылайте отчёты об ошибках</h3>
+            <p>Шаги воспроизведения, скриншот, версия — этого достаточно, чтобы мы починили быстрее.</p>
+          </div>
+        </li>
+        <li class="vb-t2c-future__item">
+          <span class="vb-t2c-future__bullet">
+            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          </span>
+          <div>
+            <h3>Предлагайте идеи</h3>
+            <p>Новая тема, инструмент или команда для А.М.Ё.Б.А. — лучшие идеи уходят в следующий прототип.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Футер -->
+<footer class="vb-w6h-foot" id="contacts" aria-label="Подвал сайта">
+  <div class="vb-w6h-foot__bg" aria-hidden="true">
+    <img src="https://static.tildacdn.ink/tila6136-6230-4563-a566-646566323837/4d361a879c572d10c93b.png" alt="">
+  </div>
+
+  <div class="vb-w6h-foot__wrap">
+    <div class="vb-w6h-foot__top">
+      <div class="vb-w6h-foot__brand">
+        <img class="vb-w6h-foot__logo" src="https://static.tildacdn.ink/tila3434-6330-4534-b332-343461343262/YX-Games.png" alt="Логотип YX-Games">
+        <span>
+          <span class="vb-w6h-foot__name">YX-Games</span>
+          <span class="vb-w6h-foot__sub">Игры и полезные программы. Создаём жизнь в компьютере!</span>
+        </span>
+      </div>
+      <nav class="vb-w6h-foot__nav" aria-label="Навигация по странице">
+        <a href="#studio">О студии</a>
+        <a href="#biogenio">BioGenio</a>
+        <a href="#biofag">BioFag-Novell</a>
+        <a href="https://yura-x.tilda.ws/">Yura_X</a>
+        <a href="https://yura-x.itch.io/biogenio" target="_blank" rel="noopener">itch.io</a>
+      </nav>
+    </div>
+    <div class="vb-w6h-foot__bottom">
+      <span>© 2026 YX-Games.</span>
+      <span>А.М.Ё.Б.А. ждёт вашу команду: <a href="https://yura-x.itch.io/biogenio">открыть терминал</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Анимации появления
+  (function () {
+    var items = document.querySelectorAll('[data-vb-reveal]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function(el) { el.classList.add('vb-reveal-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { 
+        if (e.isIntersecting) { 
+          e.target.classList.add('vb-reveal-visible'); 
+          io.unobserve(e.target); 
+        } 
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function(item) { io.observe(item); });
+  })();
+
+  // Lightbox для скриншотов
+  (function () {
+    var root = document.querySelector('.vb-q4d-project');
+    if (!root) return;
+    var lb = root.querySelector('.vb-q4d-project__lightbox');
+    var lbImg = lb ? lb.querySelector('img') : null;
+    var closeBtn = root.querySelector('.vb-q4d-project__lb-close');
+    if (!lb || !lbImg) return;
+    var shots = root.querySelectorAll('.vb-q4d-project__shot');
+    var close = function () {
+      lb.hidden = true;
+      lbImg.removeAttribute('src');
+      lbImg.alt = '';
+      document.body.style.overflow = '';
+    };
+    for (var i = 0; i < shots.length; i++) {
+      shots[i].addEventListener('click', function () {
+        var img = this.querySelector('img');
+        if (!img) return;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+      });
+    }
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+  })();
+</script>
+
+</body>
+</html>
